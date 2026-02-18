@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>侨水建设招聘 | 本地技术工与海外派遣</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --text: #18242a;
+      --muted: #5b6d75;
+      --primary: #0f5467;
+      --primary-soft: #d7edf3;
+      --accent: #f1a208;
+      --line: #d8e2e7;
+      --radius: 16px;
+      --shadow: 0 10px 24px rgba(15, 84, 103, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% -20%, rgba(15, 84, 103, 0.13), transparent 40%),
+        radial-gradient(circle at -10% 0%, rgba(241, 162, 8, 0.16), transparent 36%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(6px);
+      background: rgba(244, 247, 248, 0.82);
+      border-bottom: 1px solid rgba(216, 226, 231, 0.7);
+    }
+
+    .topbar-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f5467, #0b3f4e);
+      display: grid;
+      place-items: center;
+      color: #f5fbff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .cta-mini {
+      border: 0;
+      background: var(--accent);
+      color: #1e1d18;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 18px 0 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(140deg, #0f5467 10%, #156982 70%, #0f5467 100%);
+      border-radius: calc(var(--radius) + 2px);
+      padding: 22px 18px;
+      color: #eff9fc;
+      box-shadow: var(--shadow);
+      animation: rise 0.7s ease;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      line-height: 1.3;
+      font-size: clamp(1.2rem, 3.2vw, 1.9rem);
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d6edf3;
+      font-size: 0.98rem;
+    }
+
+    .hero-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(239, 249, 252, 0.35);
+      background: rgba(239, 249, 252, 0.12);
+    }
+
+    .section {
+      margin: 14px 0;
+      animation: rise 0.8s ease;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 3px 14px rgba(0, 22, 30, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+
+    .sub {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .stat {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid rgba(15, 84, 103, 0.14);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 3px;
+    }
+
+    .stat span {
+      color: #255b6a;
+      font-size: 0.8rem;
+    }
+
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .job-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 10px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .path {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .path li {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: #fff;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .path li::before {
+      content: attr(data-step);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      position: absolute;
+      top: 13px;
+      left: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 0.77rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #19160f;
+    }
+
+    .path strong {
+      display: block;
+      font-size: 0.93rem;
+      margin-bottom: 3px;
+    }
+
+    .path span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 5px;
+    }
+
+    form {
+      display: grid;
+      gap: 9px;
+    }
+
+    label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #c7d5dc;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .submit {
+      margin-top: 4px;
+      border: 0;
+      border-radius: 10px;
+      background: #0f5467;
+      color: #f3fbff;
+      font-weight: 700;
+      padding: 12px;
+      font-size: 0.97rem;
+      cursor: pointer;
+    }
+
+    .contact-note {
+      margin: 6px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .mobile-cta {
+      position: sticky;
+      bottom: 0;
+      z-index: 25;
+      padding: 10px 0 14px;
+      background: linear-gradient(to top, rgba(244, 247, 248, 0.96), rgba(244, 247, 248, 0));
+    }
+
+    .mobile-cta a {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #19160f;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(241, 162, 8, 0.35);
+    }
+
+    footer {
+      margin: 16px 0 24px;
+      text-align: center;
+      color: #6a7b84;
+      font-size: 0.82rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        padding-top: 24px;
+      }
+
+      .hero-card {
+        padding: 26px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        gap: 14px;
+      }
+
+      .jobs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mobile-cta {
+        display: none;
+      }
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(8px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">侨</span>
+        <span>侨水建设招聘</span>
+      </div>
+      <a class="cta-mini" href="#apply">立即报名</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>本地技术工招聘<br>先在菲律宾上岗，再走海外高薪通道</h1>
+        <p>
+          侨水建设面向本地招聘水电工、土工、木工、油漆工、空调安装工等装修技术工。
+          提供住宿、实操培训与海外派遣机会。
+        </p>
+        <div class="hero-tags">
+          <span class="tag">菲律宾本地月薪约 30k</span>
+          <span class="tag">培训/工作 2-3 个月</span>
+          <span class="tag">海外月薪 50k-100k</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="section">
+        <div class="section-card">
+          <h2>招聘岗位</h2>
+          <p class="sub">优先招有现场经验的技术工，也欢迎愿意学习的新手报名。</p>
+          <div class="jobs">
+            <div class="job-item">水电工</div>
+            <div class="job-item">土工</div>
+            <div class="job-item">木工</div>
+            <div class="job-item">油漆工</div>
+            <div class="job-item">空调安装工</div>
+            <div class="job-item">装修技术工</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-card">
+          <h2>薪资与发展</h2>
+          <p class="sub">清晰的本地到海外路径，收入与岗位同步提升。</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>30k 左右 / 月</strong>
+              <span>菲律宾本地岗位，包住</span>
+            </div>
+            <div class="stat">
+              <strong>2-3 个月</strong>
+              <span>实操培训或项目工作期</span>
+            </div>
+            <div class="stat">
+              <strong>50k-100k / 月</strong>
+              <span>海外项目岗位薪资范围</span>
+            </div>
+            <div class="stat">
+              <strong>多国机会</strong>
+              <span>马来西亚/新加坡/迪拜/泰国/日本</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="section-card">
+        <h2>入职路径</h2>
+        <ul class="path">
+          <li data-step="1">
+            <strong>菲律宾本地入职</strong>
+            <span>安排到对应工种项目，月薪约 30k，提供住宿。</span>
+          </li>
+          <li data-step="2">
+            <strong>培训与评估（2-3 个月）</strong>
+            <span>强化施工标准、安全规范与岗位技能，完成出海岗位评估。</span>
+          </li>
+          <li data-step="3">
+            <strong>海外派遣与升级</strong>
+            <span>派往马来西亚、新加坡、迪拜、泰国、日本等国家，月薪约 50k-100k。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="section">
+        <div class="section-card">
+          <h2>招聘要求</h2>
+          <ul class="checklist">
+            <li>能吃苦、愿意在建筑/装修现场稳定工作。</li>
+            <li>有相关工种经验优先，服从项目安排。</li>
+            <li>接受本地工作后再参加海外岗位筛选。</li>
+            <li>愿意配合证件办理与出境流程。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="apply">
+        <div class="section-card">
+          <h2>在线报名</h2>
+          <p class="sub">提交信息后，招聘团队会尽快联系你。</p>
+          <form id="join-form">
+            <div>
+              <label for="name">姓名</label>
+              <input id="name" name="name" required placeholder="请输入姓名">
+            </div>
+            <div>
+              <label for="phone">联系电话 / WhatsApp</label>
+              <input id="phone" name="phone" required placeholder="请输入手机号或 WhatsApp">
+            </div>
+            <div>
+              <label for="trade">应聘工种</label>
+              <select id="trade" name="trade" required>
+                <option value="">请选择工种</option>
+                <option>水电工</option>
+                <option>土工</option>
+                <option>木工</option>
+                <option>油漆工</option>
+                <option>空调安装工</option>
+                <option>其他装修技术工</option>
+              </select>
+            </div>
+            <div>
+              <label for="exp">相关经验（年）</label>
+              <input id="exp" name="exp" type="number" min="0" max="40" placeholder="例如：3">
+            </div>
+            <div>
+              <label for="remark">补充说明（可选）</label>
+              <textarea id="remark" name="remark" placeholder="例如：可到岗时间、是否可外派等"></textarea>
+            </div>
+            <button class="submit" type="submit">提交报名</button>
+          </form>
+          <p class="contact-note">提示：当前为静态页面，提交动作仅作演示，可后续接入表单系统。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="mobile-cta">
+      <a href="#apply">马上报名，锁定岗位</a>
+    </section>
+  </main>
+
+  <footer>
+    侨水建设 · 技术工招聘平台
+  </footer>
+
+  <script>
+    document.getElementById("join-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      alert("报名信息已记录（演示）。可接入企业微信、Google Form 或后端接口实现真实投递。");
+    });
+  </script>
+</body>
+</html>
